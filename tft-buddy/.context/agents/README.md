@@ -17,6 +17,8 @@ Cada agente tem responsabilidades exclusivas e regras que nao podem ser violadas
 | design-system-agent      | [design-system-agent.md](./design-system-agent.md)           | Cores, tipografia, icones, imagens, Material, design system            |
 | i18n-agent               | [i18n-agent.md](./i18n-agent.md)                             | Internacionalizacao, traducoes, idiomas suportados                     |
 | http-services-agent      | [http-services-agent.md](./http-services-agent.md)           | HTTP clients, services, estado local, interceptors                     |
+| tft-agent                | [tft-agent.md](./tft-agent.md)                               | TFT team planner codes, champion IDs, set IDs                          |
+
 
 ### Especifico de MFE
 

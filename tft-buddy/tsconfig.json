@@ -18,6 +18,13 @@
     "target": "ES2022",
     "module": "ES2022",
     "useDefineForClassFields": false,
+    "baseUrl": ".",
+    "paths": {
+      "@core/*": ["src/app/core/*"],
+      "@shared/*": ["src/app/shared/*"],
+      "@contexts/*": ["src/app/contexts/*"],
+      "@modules/*": ["src/app/modules/*"]
+    },
     "lib": [
       "ES2022",
       "dom"
