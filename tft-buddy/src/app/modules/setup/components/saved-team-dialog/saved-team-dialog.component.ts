@@ -48,57 +48,8 @@ export interface ISavedTeamDialogResult {
     MatInputModule,
     MatListModule,
   ],
-  template: `
-    <h2 mat-dialog-title>{{ data.team ? 'Edit team' : 'Add team' }}</h2>
-
-    <div mat-dialog-content>
-      <form [formGroup]="form">
-        <mat-form-field appearance="fill" style="width: 100%">
-          <mat-label>Name (optional)</mat-label>
-          <input matInput formControlName="name" />
-        </mat-form-field>
-
-        <mat-form-field appearance="fill" style="width: 100%">
-          <mat-label>Team code</mat-label>
-          <input matInput formControlName="code" />
-        </mat-form-field>
-      </form>
-
-      @if (resolved$ | async; as resolved) {
-        <mat-list>
-          @for (champ of resolved.champions; track champ.team_planner_code) {
-            <mat-list-item>{{ champ.display_name }}</mat-list-item>
-          }
-        </mat-list>
-
-        @if (resolved.missingChampionCodes.length > 0) {
-          <div>Missing champion codes:</div>
-          <mat-list>
-            @for (code of resolved.missingChampionCodes; track code) {
-              <mat-list-item>{{ code }}</mat-list-item>
-            }
-          </mat-list>
-        }
-      } @else {
-        @if (error$ | async; as error) {
-          <div>{{ error }}</div>
-        }
-      }
-    </div>
-
-    <div mat-dialog-actions align="end">
-      <button mat-button type="button" (click)="onCancel()">Cancel</button>
-      <button
-        mat-flat-button
-        color="primary"
-        type="button"
-        [disabled]="(canSave$ | async) !== true"
-        (click)="onSave()"
-      >
-        Save
-      </button>
-    </div>
-  `,
+  templateUrl: './saved-team-dialog.component.html',
+  styleUrl: './saved-team-dialog.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SavedTeamDialogComponent {

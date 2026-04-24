@@ -3,6 +3,7 @@ import { ChangeDetectionStrategy, Component, DestroyRef, inject } from '@angular
 import { MatButtonModule } from '@angular/material/button';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { MatListModule } from '@angular/material/list';
+import { RouterLink } from '@angular/router';
 import { Observable } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
@@ -19,33 +20,16 @@ function createId(): string {
   return `${Date.now()}-${Math.random().toString(16).slice(2)}`;
 }
 
+function normalizeTeamCode(code: string): string {
+  return code.trim().toUpperCase();
+}
+
 @Component({
   selector: 'app-setup-page',
   standalone: true,
-  imports: [CommonModule, MatButtonModule, MatDialogModule, MatListModule],
-  template: `
-    <div>
-      <button mat-flat-button color="primary" type="button" (click)="onAdd()">Add team</button>
-    </div>
-
-    <mat-list>
-      @for (team of teams$ | async; track team.id) {
-        <mat-list-item>
-          <div style="display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 12px;">
-            <div style="display: flex; flex-direction: column;">
-              <div>{{ team.name ?? team.code }}</div>
-              <div>{{ team.setId }}</div>
-            </div>
-
-            <div style="display: flex; gap: 8px;">
-              <button mat-button type="button" (click)="onEdit(team)">Edit</button>
-              <button mat-button type="button" (click)="onDelete(team.id)">Delete</button>
-            </div>
-          </div>
-        </mat-list-item>
-      }
-    </mat-list>
-  `,
+  imports: [CommonModule, MatButtonModule, MatDialogModule, MatListModule, RouterLink],
+  templateUrl: './setup-page.component.html',
+  styleUrl: './setup-page.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class SetupPageComponent {
@@ -63,6 +47,15 @@ export class SetupPageComponent {
     ref.afterClosed().pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
       next: (result: ISavedTeamDialogResult | undefined) => {
         if (!result) {
+          return;
+        }
+
+        const duplicated = this.store
+          .getSnapshot()
+          .some((team) => normalizeTeamCode(team.code) === normalizeTeamCode(result.code));
+
+        if (duplicated) {
+          window.alert('A team with this exact code already exists.');
           return;
         }
 
@@ -101,7 +94,14 @@ export class SetupPageComponent {
     });
   }
 
-  onDelete(id: string): void {
-    this.store.remove(id);
+  onDelete(team: ISavedTeam): void {
+    const label = team.name ?? team.code;
+    const shouldDelete = window.confirm(`Do you really want to delete "${label}"?`);
+
+    if (!shouldDelete) {
+      return;
+    }
+
+    this.store.remove(team.id);
   }
 }

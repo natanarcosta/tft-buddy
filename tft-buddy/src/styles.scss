@@ -1,4 +1,51 @@
-/* You can add global styles to this file, and also import other style files */
+/* Global look aligned with Shock & Pop dark/neon identity. */
 
-html, body { height: 100%; }
-body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+:root {
+  --tft-bg: #101877;
+  --tft-bg-2: #0e1570;
+  --tft-surface: #1b2f8d;
+  --tft-surface-2: #172988;
+  --tft-border: #2f48bd;
+  --tft-accent: #3bfcfc;
+  --tft-accent-soft: #96f2a7;
+  --tft-success: #d4ff60;
+  --tft-text: #f2f6ff;
+  --tft-text-soft: #b8c8ff;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--tft-text);
+  font-family: Inter, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  background:
+    radial-gradient(1200px 520px at 2% -12%, #2042c4 0%, rgba(32, 66, 196, 0) 72%),
+    radial-gradient(980px 560px at 100% -10%, #1b36a8 0%, rgba(27, 54, 168, 0) 70%),
+    linear-gradient(180deg, var(--tft-bg-2) 0%, var(--tft-bg) 72%);
+}
+
+h1,
+h2,
+h3 {
+  letter-spacing: 0.01em;
+  color: #f5fbff;
+}
+
+a {
+  color: var(--tft-accent);
+}
+
+.mat-mdc-button-base {
+  border-radius: 10px !important;
+  font-weight: 600 !important;
+}

@@ -1,0 +1,44 @@
+@if (teams$ | async; as teams) {
+  <div class="setup-page">
+    <header class="setup-page__header">
+      <div>
+        <h1 class="setup-page__title">Saved Teams</h1>
+        <p class="setup-page__subtitle">
+          Manage your team planner codes and use them in Play ranking.
+        </p>
+      </div>
+      <div class="setup-page__header-actions">
+        <a mat-button routerLink="/play" class="setup-page__top-button">Go to Play</a>
+        <button mat-flat-button color="primary" type="button" class="setup-page__top-button" (click)="onAdd()">
+          Add team
+        </button>
+      </div>
+    </header>
+
+    <section class="setup-page__body" aria-label="Saved team list">
+      @if (teams.length === 0) {
+        <p class="setup-page__empty">
+          You have no saved teams yet. Click “Add team” to import your first comp.
+        </p>
+      } @else {
+        <mat-list class="setup-list">
+          @for (team of teams; track team.id) {
+            <mat-list-item class="setup-list__item">
+              <div class="setup-list__content">
+                <div class="setup-list__labels">
+                  <div class="setup-list__name">{{ team.name ?? team.code }}</div>
+                  <div class="setup-list__meta">{{ team.setId }} · {{ team.championCodes.length }} champs</div>
+                </div>
+
+                <div class="setup-list__actions">
+                  <button mat-button type="button" class="setup-list__action-button" (click)="onEdit(team)">Edit</button>
+                  <button mat-button type="button" class="setup-list__action-button" (click)="onDelete(team)">Delete</button>
+                </div>
+              </div>
+            </mat-list-item>
+          }
+        </mat-list>
+      }
+    </section>
+  </div>
+}

@@ -1,0 +1,41 @@
+.saved-team-dialog {
+  min-width: min(680px, 80vw);
+}
+
+.saved-team-dialog__form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.saved-team-dialog__section-title {
+  margin-top: 10px;
+  margin-bottom: 4px;
+  font-weight: 600;
+  color: var(--tft-text-soft);
+}
+
+.saved-team-dialog__list {
+  border: 1px solid var(--tft-border);
+  border-radius: 8px;
+  padding: 4px;
+  max-height: 200px;
+  overflow: auto;
+  background: rgba(7, 16, 31, 0.58);
+}
+
+.saved-team-dialog__list--dense {
+  max-height: 140px;
+}
+
+.saved-team-dialog__error {
+  margin-top: 10px;
+  color: #ff7c88;
+  font-weight: 500;
+}
+
+@media (max-width: 900px) {
+  .saved-team-dialog {
+    min-width: min(540px, 86vw);
+  }
+}

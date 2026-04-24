@@ -1,0 +1,108 @@
+.setup-page {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.setup-page__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.setup-page__title {
+  margin: 0;
+  font-size: 1.35rem;
+}
+
+.setup-page__subtitle {
+  margin: 6px 0 0;
+  color: var(--tft-text-soft);
+}
+
+.setup-page__header-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.setup-page__top-button {
+  border: 1px solid #45bef7 !important;
+  border-radius: 10px !important;
+  background: linear-gradient(180deg, #1d3ab0 0%, #1a3097 100%) !important;
+  color: #ecfbff !important;
+}
+
+.setup-page__top-button:hover {
+  border-color: #d4ff60 !important;
+  background: linear-gradient(180deg, #2447c8 0%, #1f39a7 100%) !important;
+}
+
+.setup-page__body {
+  border: 1px solid var(--tft-border);
+  border-radius: 12px;
+  background: linear-gradient(180deg, rgba(21, 40, 132, 0.92) 0%, rgba(19, 34, 117, 0.95) 100%);
+  padding: 6px;
+}
+
+.setup-page__empty {
+  margin: 0;
+  padding: 14px 12px;
+  color: var(--tft-text-soft);
+}
+
+.setup-list {
+  padding: 0;
+}
+
+.setup-list__item {
+  border-radius: 10px;
+  margin-bottom: 6px;
+  background: rgba(20, 38, 124, 0.72);
+}
+
+.setup-list__content {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.setup-list__labels {
+  min-width: 0;
+}
+
+.setup-list__name {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.setup-list__meta {
+  font-size: 0.85rem;
+  color: var(--tft-text-soft);
+}
+
+.setup-list__actions {
+  display: flex;
+  gap: 4px;
+}
+
+.setup-list__action-button {
+  border: 1px solid #4abef5 !important;
+  border-radius: 8px !important;
+  background: linear-gradient(180deg, #1f3cb2 0%, #1a3098 100%) !important;
+  color: #ecfbff !important;
+}
+
+.setup-list__action-button:hover {
+  border-color: #d4ff60 !important;
+  background: linear-gradient(180deg, #274ace 0%, #203ba9 100%) !important;
+}

@@ -78,6 +78,14 @@ Remaining:
 - Reset button
   - Clear current selections without deleting saved teams
 
+Implemented:
+- Ranking + sort: `contexts/tft/domain/play/saved-team-play.ranking.ts` (ratio matched/missing, tie-break total size then label)
+- Play UI: `modules/play/pages/play-page/` (grid toggle by `team_planner_code`, ranked list, reset clears selection only)
+- Pipes: `shared/pipes/tft-cdragon-icon-url.pipe.ts`, `shared/pipes/play-team-rank-label.pipe.ts`
+
+Remaining:
+- Manual smoke: toggle champs, confirm order and missing list; reset; teams non–Set 17 message
+
 ## Milestone 5 — UI polish + QA
 - Apply TFT-like styling direction (per `app.md` reference)
 - Keyboard/mouse-friendly interactions
@@ -85,3 +93,14 @@ Remaining:
   - Add/edit/remove team codes during Play
   - Toggle champions and verify immediate re-ranking
   - Reset flow
+
+Implemented:
+- Global visual language in `styles.scss` (dark blue surfaces, gold accent, improved typography and contrast)
+- Modernized Play UI in `modules/play/pages/play-page/` (section cards, clearer hierarchy, better selected/focus states)
+- Modernized Setup and dialog UIs:
+  - `modules/setup/pages/setup-page/setup-page.component.html/.scss`
+  - `modules/setup/components/saved-team-dialog/saved-team-dialog.component.html/.scss`
+- Removed Angular boilerplate markup from `app.component.html` to keep shell clean
+
+Remaining:
+- Manual QA walkthrough for the 3 scenarios above on desktop and narrow viewport

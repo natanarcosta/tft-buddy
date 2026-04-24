@@ -1,0 +1,78 @@
+@if (vm$ | async; as vm) {
+  <div class="play-page">
+    <header class="play-page__header">
+      <div>
+        <h1 class="play-page__title">Play Assistant</h1>
+        <p class="play-page__hint">Select what you own in board/shop and compare live.</p>
+      </div>
+      <div class="play-page__toolbar">
+        <a mat-button routerLink="/setup" class="play-page__action-button">Manage teams</a>
+        <button
+          mat-stroked-button
+          type="button"
+          class="play-page__action-button"
+          (click)="onResetSelection()"
+        >
+          Reset selection
+        </button>
+      </div>
+    </header>
+
+    @if (vm.savedTeamCount === 0) {
+      <p class="play-page__hint">
+        No saved teams yet. Add team codes on the Saved teams page to compare them here.
+      </p>
+    }
+
+    @if (vm.hasNonSet17Teams) {
+      <p class="play-page__hint">
+        Only TFT Set 17 teams are ranked. Other sets are ignored until data is added.
+      </p>
+    }
+
+    <section aria-label="Champion selection" class="play-page__section">
+      <h2>Your board / shop</h2>
+      <p class="play-page__hint">Tap champions you own or see in shop.</p>
+      <div class="play-page__grid">
+        @for (row of vm.championRows; track row.champion.character_id) {
+          <button
+            type="button"
+            class="play-champ"
+            [class.play-champ--selected]="row.selected"
+            (click)="onTogglePlannerCode(row.champion.team_planner_code)"
+          >
+            <span class="play-champ__name">{{ row.champion.display_name }}</span>
+          </button>
+        }
+      </div>
+    </section>
+
+    <section aria-label="Ranked saved teams" class="play-page__section">
+      <h2>Best matching comps</h2>
+      @if (vm.rankedRows.length === 0 && vm.savedTeamCount > 0) {
+        <p class="play-page__hint">No TFT Set 17 teams to rank.</p>
+      }
+      <div class="play-page__rank-list">
+        @for (rank of vm.rankedRows; track rank.team.id) {
+          <article class="play-rank">
+            <div class="play-rank__title">
+              {{ rank.team.name ?? rank.team.code }}
+            </div>
+            <div class="play-rank__meta">{{ rank | playTeamRankLabel }}</div>
+            <div class="play-rank__missing-title">Comp status:</div>
+            <ul class="play-rank__champions">
+              @for (c of rank.composition; track c.code) {
+                <li
+                  class="play-rank__champion"
+                  [class.play-rank__champion--present]="c.present"
+                >
+                  {{ c.displayName }}
+                </li>
+              }
+            </ul>
+          </article>
+        }
+      </div>
+    </section>
+  </div>
+}
