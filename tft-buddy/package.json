@@ -8,8 +8,7 @@
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "serve:ssr:tft-buddy": "node dist/tft-buddy/server/server.mjs",
-    "github-build": "ng build --configuration production --base-href 'https://natanarcosta.github.io/tft-buddy/'",
-    "github-deploy": "npx angular-cli-ghpages --dir=dist/tft-buddy --no-silent"
+    "github-build": "ng build --configuration production --base-href /tft-buddy/ --deploy-url /tft-buddy/"
   },
   "private": true,
   "dependencies": {
