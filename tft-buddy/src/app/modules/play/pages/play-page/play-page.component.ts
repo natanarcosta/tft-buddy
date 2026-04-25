@@ -1,8 +1,11 @@
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
-import { BehaviorSubject, combineLatest, map, Observable } from 'rxjs';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { BehaviorSubject, combineLatest, map, Observable, startWith } from 'rxjs';
 
 import { buildChampionLookup } from '@contexts/tft/domain/champions/tft-champion-lookup';
 import {
@@ -13,6 +16,15 @@ import { SavedTeamsStore } from '@contexts/tft/domain/saved-teams/saved-teams.st
 import { TftSetRepositoryService } from '@contexts/tft/data-access/tft-set-repository.service';
 import { ITftChampion } from '@contexts/tft/models/tft-set.models';
 import { PlayTeamRankLabelPipe } from '@shared/pipes/play-team-rank-label.pipe';
+
+function normalizeQuery(value: string): string {
+  return value
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-zA-Z0-9\s]/g, '')
+    .toLowerCase()
+    .trim();
+}
 
 export interface IPlayChampionRow {
   readonly champion: ITftChampion;
@@ -31,6 +43,9 @@ export interface IPlayPageViewModel {
   standalone: true,
   imports: [
     CommonModule,
+    ReactiveFormsModule,
+    MatFormFieldModule,
+    MatInputModule,
     RouterLink,
     MatButtonModule,
     PlayTeamRankLabelPipe
@@ -43,6 +58,13 @@ export class PlayPageComponent {
   private readonly setRepo = inject(TftSetRepositoryService);
   private readonly store = inject(SavedTeamsStore);
 
+  readonly searchControl = new FormControl<string>('', { nonNullable: true });
+
+  private readonly query$: Observable<string> = this.searchControl.valueChanges.pipe(
+    startWith(this.searchControl.value),
+    map(normalizeQuery)
+  );
+
   private readonly selectedPlannerCodesSubject = new BehaviorSubject<
     ReadonlySet<number>
   >(new Set());
@@ -50,10 +72,19 @@ export class PlayPageComponent {
   readonly vm$: Observable<IPlayPageViewModel> = combineLatest([
     this.setRepo.getSet17Champions$(),
     this.store.teams$,
-    this.selectedPlannerCodesSubject.asObservable()
+    this.selectedPlannerCodesSubject.asObservable(),
+    this.query$
   ]).pipe(
-    map(([champions, teams, selected]) => {
-      const sorted = [...champions].sort((a, b) =>
+    map(([champions, teams, selected, query]) => {
+      const filtered = query
+        ? champions.filter((c) => {
+            const name = normalizeQuery(c.display_name);
+            const id = normalizeQuery(c.character_id);
+            return name.includes(query) || id.includes(query);
+          })
+        : champions;
+
+      const sorted = [...filtered].sort((a, b) =>
         a.display_name.localeCompare(b.display_name)
       );
       const lookup = buildChampionLookup(champions);

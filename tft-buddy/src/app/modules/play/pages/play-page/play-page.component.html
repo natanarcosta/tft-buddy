@@ -33,6 +33,12 @@
     <section aria-label="Champion selection" class="play-page__section">
       <h2>Your board / shop</h2>
       <p class="play-page__hint">Tap champions you own or see in shop.</p>
+
+      <mat-form-field appearance="fill" class="play-page__search">
+        <mat-label>Search champions</mat-label>
+        <input matInput [formControl]="searchControl" />
+      </mat-form-field>
+
       <div class="play-page__grid">
         @for (row of vm.championRows; track row.champion.character_id) {
           <button

@@ -50,6 +50,35 @@
   font-size: 1.1rem;
 }
 
+.play-page__search {
+  width: min(420px, 100%);
+  margin-bottom: 10px;
+}
+
+.play-page__search :is(.mdc-text-field--filled, .mdc-text-field--outlined) {
+  border-radius: 12px;
+}
+
+.play-page__search :is(.mdc-text-field--filled, .mdc-text-field--outlined) {
+  background: rgba(15, 26, 92, 0.82);
+}
+
+.play-page__search :is(.mdc-floating-label, .mdc-text-field__input) {
+  color: var(--tft-text) !important;
+}
+
+.play-page__search .mdc-line-ripple::before {
+  border-bottom-color: rgba(59, 252, 252, 0.35) !important;
+}
+
+.play-page__search .mdc-line-ripple::after {
+  border-bottom-color: var(--tft-accent) !important;
+}
+
+.play-page__search .mat-mdc-form-field-focus-overlay {
+  background: rgba(59, 252, 252, 0.06) !important;
+}
+
 .play-page__grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));

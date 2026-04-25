@@ -32,6 +32,8 @@ body {
     radial-gradient(1200px 520px at 2% -12%, #2042c4 0%, rgba(32, 66, 196, 0) 72%),
     radial-gradient(980px 560px at 100% -10%, #1b36a8 0%, rgba(27, 54, 168, 0) 70%),
     linear-gradient(180deg, var(--tft-bg-2) 0%, var(--tft-bg) 72%);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
 }
 
 h1,
