@@ -1,0 +1,6 @@
+{
+  "routes": [
+    "/play",
+    "/setup"
+  ]
+}
